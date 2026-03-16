@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --primary: 145 60% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 145 40% 30%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 145 60% 50%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(0 0% 7%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(0 0% 25%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(0 0% 35%);
+}
+
+/* Album art rotation animation */
+@keyframes spin-album {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.album-spin {
+  animation: spin-album 20s linear infinite;
+}
+
+.album-spin-paused {
+  animation: spin-album 20s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Custom slider track styling */
+.slider-track {
+  position: relative;
+  background: hsl(var(--muted));
+  border-radius: 9999px;
+  height: 4px;
+}
+
+.slider-track:hover {
+  height: 6px;
+}
+
+/* Transition for play/pause */
+.play-pause-transition {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.play-pause-transition:active {
+  transform: scale(0.9);
+}
+
+/* Song row playing indicator */
+.song-row-playing {
+  border-left: 3px solid hsl(var(--primary));
+  background: hsl(var(--primary) / 0.05);
+}
+
+/* Progress bar thumb visibility */
+.progress-slider [data-radix-slider-thumb] {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.progress-slider:hover [data-radix-slider-thumb] {
+  opacity: 1;
+}
+
+/* Glassmorphism for player bar */
+.player-bar-glass {
+  background: hsl(0 0% 8% / 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted-foreground) / 0.1) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
